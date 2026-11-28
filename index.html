@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b4a38">
+  <title>MotoControl | Centro de Diagnóstico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><span></span><span></span></div>
+      <div><strong>Moto</strong><strong>Control</strong></div>
+    </div>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-item" data-view="inspections">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M7 3h10l3 3v15H4V3h3z"/><path d="M7 3v5h10V3"/></svg>
+        <span>Inspecciones</span>
+      </button>
+      <button class="nav-item" data-view="inventory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+        <span>Inventario</span>
+      </button>
+      <button class="nav-item" data-view="reports">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Reportes</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="operator">
+        <div class="avatar">LM</div>
+        <div><strong>Laura Moreno</strong><small>Operadora CDA</small></div>
+      </div>
+      <button class="icon-button" id="themeButton" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
+      <div>
+        <p class="eyebrow" id="todayLabel">CENTRO DE DIAGNÓSTICO AUTOMOTOR</p>
+        <h1 id="pageTitle">Panel principal</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button notification" title="Notificaciones" aria-label="Notificaciones">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span></span>
+        </button>
+        <button class="primary-button" id="newInspection"><span>＋</span> Nueva inspección</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="view active" id="dashboardView">
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <div class="metric-icon green"><svg viewBox="0 0 24 24"><path d="M5 17h14l-1-5H6l-1 5z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M7 12l2-5h6l2 5"/></svg></div>
+            <div><p>Inspecciones hoy</p><strong id="todayCount">24</strong><small class="trend up">↑ 12% vs ayer</small></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg></div>
+            <div><p>En proceso</p><strong id="processCount">8</strong><small>3 requieren atención</small></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon red"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 18v.1"/></svg></div>
+            <div><p>Rechazados</p><strong id="rejectedCount">3</strong><small class="trend down">↓ 2 esta semana</small></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon blue"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <div><p>Aprobación</p><strong>87%</strong><small>Meta mensual: 90%</small></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel activity-panel">
+            <div class="panel-header">
+              <div><h2>Actividad reciente</h2><p>Últimas inspecciones registradas</p></div>
+              <button class="text-button" data-go="inspections">Ver todas</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Vehículo</th><th>Tipo</th><th>Hora</th><th>Estado</th></tr></thead>
+                <tbody id="recentTable"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel status-panel">
+            <div class="panel-header"><div><h2>Estado operativo</h2><p>Capacidad del CDA</p></div></div>
+            <div class="status-ring-wrap">
+              <div class="status-ring"><div><strong>76%</strong><span>Ocupado</span></div></div>
+              <div class="status-legend">
+                <div><i class="dot green-dot"></i><span>Disponibles</span><strong>6</strong></div>
+                <div><i class="dot orange-dot"></i><span>En proceso</span><strong>8</strong></div>
+                <div><i class="dot gray-dot"></i><span>Fuera de línea</span><strong>2</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel inventory-alerts">
+            <div class="panel-header">
+              <div><h2>Alertas de inventario</h2><p>Repuestos con bajo stock</p></div>
+              <button class="text-button" data-go="inventory">Administrar</button>
+            </div>
+            <div id="lowStockList" class="stock-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="inspectionsView">
+        <div class="section-toolbar">
+          <div class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="inspectionSearch" type="search" placeholder="Buscar placa o propietario"></div>
+          <select id="statusFilter" class="filter-select"><option value="all">Todos los estados</option><option value="Aprobado">Aprobado</option><option value="Rechazado">Rechazado</option><option value="En proceso">En proceso</option></select>
+        </div>
+        <article class="panel full-panel">
+          <div class="table-wrap">
+            <table class="wide-table">
+              <thead><tr><th>Inspección</th><th>Vehículo</th><th>Propietario</th><th>Fecha</th><th>Defectos</th><th>Estado</th><th></th></tr></thead>
+              <tbody id="inspectionsTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="inventoryView">
+        <div class="section-toolbar">
+          <div class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="inventorySearch" type="search" placeholder="Buscar repuesto"></div>
+          <button class="secondary-button" id="addPartButton">＋ Agregar repuesto</button>
+        </div>
+        <article class="panel full-panel">
+          <div class="table-wrap">
+            <table class="wide-table">
+              <thead><tr><th>Código</th><th>Repuesto</th><th>Categoría</th><th>Stock</th><th>Estado</th><th>Acción</th></tr></thead>
+              <tbody id="inventoryTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="reportsView">
+        <div class="reports-grid">
+          <article class="panel report-card">
+            <div class="panel-header"><div><h2>Resultados mensuales</h2><p>Inspecciones aprobadas vs. rechazadas</p></div></div>
+            <div class="bar-chart" id="barChart"></div>
+          </article>
+          <article class="panel report-card">
+            <div class="panel-header"><div><h2>Tipos de defecto</h2><p>Distribución del último mes</p></div></div>
+            <div class="defect-list">
+              <div><span>Frenos</span><div class="progress"><i style="width:82%"></i></div><strong>82%</strong></div>
+              <div><span>Llantas</span><div class="progress"><i style="width:64%"></i></div><strong>64%</strong></div>
+              <div><span>Luces</span><div class="progress"><i style="width:48%"></i></div><strong>48%</strong></div>
+              <div><span>Suspensión</span><div class="progress"><i style="width:35%"></i></div><strong>35%</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="inspectionModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">NUEVA REGISTRO</p><h2 id="modalTitle">Inspección técnica</h2></div><button class="close-button" data-close="inspectionModal" aria-label="Cerrar">×</button></div>
+      <form id="inspectionForm">
+        <div class="form-grid">
+          <label>Tipo de vehículo<select id="vehicleType"><option value="car">Carro</option><option value="motorcycle">Motocicleta</option></select></label>
+          <label>Placa<input id="plate" required placeholder="ABC-123"></label>
+          <label>Propietario<input id="owner" required placeholder="Nombre completo"></label>
+          <label>Fecha<input id="inspectionDate" type="date" required></label>
+        </div>
+        <div class="component-header"><h3>Componentes a evaluar</h3><span id="componentCount">12 componentes</span></div>
+        <div id="componentList" class="component-list"></div>
+        <div class="result-summary">
+          <div><span>Defectos leves</span><strong id="formLeves">0</strong></div>
+          <div><span>Defectos graves</span><strong id="formGraves">0</strong></div>
+          <div class="result-status"><span>Resultado</span><strong id="formResult">SI PASA</strong></div>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close="inspectionModal">Cancelar</button><button type="submit" class="primary-button">Guardar inspección</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="partModal" aria-hidden="true">
+    <div class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="partModalTitle">
+      <div class="modal-header"><div><p class="eyebrow">INVENTARIO</p><h2 id="partModalTitle">Agregar repuesto</h2></div><button class="close-button" data-close="partModal" aria-label="Cerrar">×</button></div>
+      <form id="partForm">
+        <div class="form-grid">
+          <label>Código<input id="partCode" required placeholder="REP-000"></label>
+          <label>Repuesto<input id="partName" required placeholder="Nombre del repuesto"></label>
+          <label>Categoría<select id="partCategory"><option>Frenos</option><option>Motor</option><option>Suspensión</option><option>Eléctrico</option><option>Filtros</option></select></label>
+          <label>Stock<input id="partStock" type="number" min="0" required value="10"></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close="partModal">Cancelar</button><button type="submit" class="primary-button">Guardar repuesto</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span>✓</span><p>Guardado correctamente</p></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
